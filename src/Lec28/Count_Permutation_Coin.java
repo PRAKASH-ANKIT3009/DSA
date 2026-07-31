@@ -1,0 +1,53 @@
+package Lec28;
+
+import java.util.Scanner;
+
+public class Count_Permutation_Coin {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+        Scanner sc = new Scanner(System.in);
+		
+		System.out.print("Enter the no. of coin u want to take: ");
+		int n = sc.nextInt();
+		
+		int [] coin = new int[n];
+		
+		System.out.println("Enter the coins: ");
+		for(int i = 0; i < n; i++) {
+			coin[i] = sc.nextInt();
+		}
+		
+		System.out.println("Array of coins: ");
+		for(int i = 0; i < n; i++) {
+			System.out.print(coin[i] + " ");
+		}
+		System.out.println();
+		
+		System.out.println("Enter the amount u want to get by the coins: ");
+		int amount = sc.nextInt();
+		
+		System.out.println("The permutation of coins are: ");
+		int result = Permutation(coin, amount, "");
+		
+		System.out.println("Total ways: " + result);
+	}
+	
+    public static int Permutation(int [] coin, int amount, String ans) {
+		
+		if(amount == 0) {
+			System.out.println(ans);
+			return 1;
+		}
+		int count = 0;
+		
+		for(int i = 0; i < coin.length; i++) {
+			
+			if(amount >= coin[i]) {
+				count += Permutation(coin, amount - coin[i], ans + coin[i] + " ");
+			}
+		}
+		return count;
+	}
+
+}
